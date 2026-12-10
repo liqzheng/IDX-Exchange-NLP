@@ -4,6 +4,8 @@ Natural-language search over real-estate listings (12-week NLP internship projec
 Turns free-text listing remarks and buyer queries into structured data and searchable
 vectors.
 
+Built as part of the IDX Exchange internship (NLP track). Role: NLP Engineer intern.
+
 ## What is in this repo
 | Folder | Content |
 |---|---|
@@ -13,6 +15,7 @@ vectors.
 | `scripts/week4` | Query parser (text -> filters -> parameterized SQL) and schema validator |
 | `scripts/week5` | Semantic search (sentence embeddings + FAISS), BM25 comparison, latency benchmark |
 | `scripts/week6` | `SignalExtractor`: entities + amenities, condition, financing, location signals |
+| `scripts/week7` | Query intent classifier (browsing / researching / high intent): training data, evaluation, and use with the Week 4 parser |
 | `tests/` | pytest tests |
 | `reports/` | Reports and evaluation results for each week |
 
@@ -57,6 +60,7 @@ The scripts expect the sample data in `data/processed/` (not included).
   the database 87% (bedrooms), 70% (bathrooms) and 39% (price) of the time; the 90% target
   was not met, and many mismatches are convention differences (see the report).
   Accuracy of the free-text signals was not measured.
+- **Week 7:** a query intent classifier (browsing, researching, high_intent_inquiry) using TF-IDF and logistic regression on 205 labeled queries (91 from Week 1, 114 new ones written with AI help and labeled by one person). Accuracy was 0.85 on a 41-query test set and 0.81 +/- 0.04 in 5-fold cross-validation; the cross-validation number is more reliable because the test set is small. Predictions with confidence below 0.5 are returned as uncertain. Most mistakes are between browsing and high intent.
 
 ## Known limitations
 - Only a 1,000-listing sample was used; the full database table was not processed.
