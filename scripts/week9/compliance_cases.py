@@ -50,4 +50,5 @@ CASES = [
     ("Two-car garage and a large driveway.", False),
     ("Close to Asian markets and restaurants.", False),
     ("Bright home with a chef's kitchen.", False),
+    ("Premier 55+ active adult community with golf.", False),   # senior housing: warning only
 ]

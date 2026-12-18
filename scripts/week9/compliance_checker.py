@@ -67,6 +67,11 @@ RULES = [
 ]
 
 
+# Age limits are legal for qualifying senior housing (55+ / 62+ communities)
+SENIOR_CONTEXT = re.compile(r"\b(?:55|62)\s*\+|\b(?:55|62) (?:and|or) (?:older|over)\b"
+                            r"|\bsenior\b|\bage[- ]qualified\b|\bretirement\b|\bactive adult\b", re.I)
+
+
 class ComplianceChecker:
     def __init__(self, rules=RULES):
         self.rules = [(cat, sev, re.compile(rx, re.I), msg, tip) for cat, sev, rx, msg, tip in rules]
@@ -81,6 +86,13 @@ class ComplianceChecker:
                     "start": m.start(), "end": m.end(),
                     "message": message, "suggestion": suggestion,
                 })
+        # "adult community" inside a 55+ / senior community is usually legal: review, don't reject
+        if SENIOR_CONTEXT.search(text):
+            for f in findings:
+                if f["category"] == "familial_status" and "adult" in f["phrase"].lower():
+                    f["severity"] = WARNING
+                    f["message"] = "Adult-only wording in a senior community; legal only if it qualifies."
+                    f["suggestion"] = "Confirm the community qualifies as 55+ or 62+ housing."
         findings.sort(key=lambda f: f["start"])
         counts = {s: sum(1 for f in findings if f["severity"] == s) for s in (ERROR, WARNING, INFO)}
         return {

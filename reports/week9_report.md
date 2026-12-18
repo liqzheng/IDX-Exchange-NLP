@@ -24,18 +24,36 @@ Rule of thumb: describe the property, not who should live there.
 
 I wrote the rules and the test sentences myself, so these numbers are optimistic.
 
+
 ## Results on 1,000 real listings
+First run:
 | Level | Count | Main category |
 |---|---|---|
-| error | 4 | familial status |
+| error | 4 | familial status ("adult community") |
 | warning | 24 | age (22, e.g. "55+ community"), catch words (2) |
-| info | 43 | "master bedroom" (sex/marital wording) |
+| info | 43 | "master bedroom" |
 
-- Real violations are rare: 4 errors in 1,000 listings.
-- Most warnings are 55+ communities. These are legal only if the community qualifies as
-  senior housing, so a person should check them.
-- "Master bedroom" is common but not a violation; the checker only suggests "primary bedroom".
-- Real precision on the 4 errors: TODO after manual review.
+I reviewed every error and warning by hand:
+- **All 4 errors were false alarms.** Each one was "active adult community" in a 55+
+  community (Del Webb, Sun City, Laguna Woods). Qualifying senior housing may limit age,
+  so these are not clear violations. Real precision on errors: 0 / 4.
+- **All 24 warnings were right to send to review**: 22 senior communities, one "safe
+  neighborhood", and one "exclusive community of just 119 homes".
+
+Fix: if the text mentions 55+, 62+, senior, age-qualified, retirement, or "active adult"
+(an industry term for 55+ housing), "adult community" is a warning instead of an error.
+
+After the fix:
+| Level | Count |
+|---|---|
+| error | 0 |
+| warning | 28 |
+| info | 43 |
+
+A new test sentence checks this ("Premier 55+ active adult community with golf.").
+
+Lesson: hand-written test sentences gave 100% precision, but real listings showed the rule
+was too strict. Real data finds problems that my own tests missed.
 
 ## Design choices
 - Rules, not a trained model: violations are rare, and every flag must be easy to explain.
