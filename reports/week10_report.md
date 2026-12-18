@@ -18,9 +18,9 @@ Put all my NLP parts from weeks 2-9 behind one web API, so other apps
 | Method | Path | Uses |
 |---|---|---|
 | GET | `/health` | Is the server up? |
-| POST | `/parse-query` | Week 7 query parser -> filters + safe SQL |
-| POST | `/classify-intent` | Week 4 intent model |
-| POST | `/understand-query` | Week 7 parser + Week 8 answerability |
+| POST | `/parse-query` | Week 4 query parser -> filters + safe SQL |
+| POST | `/classify-intent` | Week 7 intent model |
+| POST | `/understand-query` | Week 4 parser + Week 8 answerability |
 | POST | `/search` | Parser + filters + semantic ranking (Week 5) + summary (Week 8) |
 | POST | `/extract-entities` | Weeks 2-3 entities, amenities, signals |
 | POST | `/summarize` | Week 8 summarizer |
